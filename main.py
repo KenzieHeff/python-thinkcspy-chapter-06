@@ -18,24 +18,84 @@ def draw_carbon(t):
 
     # Below we are simply calling draw_letter to draw the letters C and H
     # You will need to modify this function to draw the CH₂ group correctly.
+    t.penup()
     draw_letter(t, 'C')
-    draw_letter(t, 'H')
-    draw_letter(t, 'H')
-    
 
+    # Top H
+    t.left(90)
+    t.forward(10)
+    t.pendown()
+    t.forward(20)
+    t.penup()
+    t.forward(10)
+    draw_letter(t, 'H')
+
+    # go back down to C, then bottom H
+    t.right(180)
+    t.forward(50)
+    t.pendown()
+    t.forward(20)
+    t.penup()
+    t.forward(10)
+    draw_letter(t, 'H')
+
+    # return to C and face right again
+    t.right(180)
+    t.forward(40)
+    t.right(90)
 # Exercise 2
 def draw_carbons(t, num_carbons):
     """Draws a straight line of CH₂ groups (without extra Hs at ends)"""
     # pass simply does nothing, you will need to replace it with your code.
-    pass
+    draw_carbon(t)
+    for i in range(num_carbons - 1):
+        t.forward(10)
+        t.pendown()
+        t.forward(20)
+        t.penup()
+        t.forward(10)
+        draw_carbon(t)
 
 
 # Exercise 3
 def draw_carbon_chain(t, num_carbons):
-    """Draws full CH₃–(CH₂)_n–CH₃ style carbon chain"""    
-    # pass simply does nothing, you will need to replace it with your code.
-    pass
-    
+    """Draws full H-(CH₂)_n-H style carbon chain"""
+    t.penup()
+
+    # no carbons: just H - H with one bond between them
+    if num_carbons == 0:
+        draw_letter(t, 'H')
+        t.forward(10)
+        t.pendown()
+        t.forward(20)
+        t.penup()
+        t.forward(10)
+        draw_letter(t, 'H')
+        return
+
+    # extra H on the left of the first carbon
+    t.right(180)
+    t.forward(10)
+    t.pendown()
+    t.forward(20)
+    t.penup()
+    t.forward(10)
+    draw_letter(t, 'H')
+
+    # go back to the first carbon, facing right
+    t.left(180)
+    t.forward(40)
+
+    # exactly num_carbons carbons (no +2)
+    draw_carbons(t, num_carbons)
+
+    # extra H on the right of the last carbon
+    t.forward(10)
+    t.pendown()
+    t.forward(20)
+    t.penup()
+    t.forward(10)
+    draw_letter(t, 'H')
 
 ######
 ## Instructor UI code.  DO NOT MODIFY 
